@@ -17,7 +17,7 @@ env:
   IMAGE_NAME: amiasea/netcore-host-worker-hub
 
 jobs:
-  publish-host-api-image:
+  publish-host-worker-hub-image:
     runs-on: ubuntu-latest
 
     steps:

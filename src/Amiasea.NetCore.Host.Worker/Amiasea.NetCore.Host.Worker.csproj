@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>dotnet-Amiasea.NetCore.Host.Worker-aa65513a-6a03-4998-8a96-d8c0a51ed312</UserSecretsId>
   </PropertyGroup>

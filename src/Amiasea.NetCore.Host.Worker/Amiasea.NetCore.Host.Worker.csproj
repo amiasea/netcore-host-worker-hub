@@ -9,8 +9,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
-        <PackageReference Include="WolverineFx" Version="6.67.1" />
-    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.67.1" />
+    <PackageReference Include="WolverineFx" Version="7.4.3" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="7.4.3" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(CapabilityProjects)' != '' And '$(Configuration)' == 'Debug'">

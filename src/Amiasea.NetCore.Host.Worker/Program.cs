@@ -1,7 +1,11 @@
-using Amiasea.NetCore.Host.Worker;
+using Wolverine;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.Services.AddHostedService<Worker>();
+
+builder.UseWolverine(opts =>
+{
+  
+});
 
 var host = builder.Build();
 host.Run();

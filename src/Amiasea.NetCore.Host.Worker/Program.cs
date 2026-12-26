@@ -1,17 +1,14 @@
+using JasperFx.CodeGeneration;
 using Wolverine;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-builder.UseWolverine(opts =>
+builder.Services.CritterStackDefaults(x =>
 {
-    var isDebug = builder.Configuration["Configuration"] == "Debug"
-        || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("CapabilityProjects"));
-
-    if (isDebug)
-    {
-        opts.RestoreV6Defaults();
-    }
+    x.Production.GeneratedCodeMode = TypeLoadMode.Dynamic;
 });
+
+builder.UseWolverine();
 
 var host = builder.Build();
 host.Run();

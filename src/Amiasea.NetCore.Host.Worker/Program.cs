@@ -1,3 +1,4 @@
+using JasperFx;
 using JasperFx.CodeGeneration;
 using Wolverine;
 
@@ -8,7 +9,10 @@ builder.Services.CritterStackDefaults(x =>
     x.Production.GeneratedCodeMode = TypeLoadMode.Dynamic;
 });
 
-builder.UseWolverine();
+builder.UseWolverine(opts =>
+{
+  
+});
 
 var host = builder.Build();
 host.Run();

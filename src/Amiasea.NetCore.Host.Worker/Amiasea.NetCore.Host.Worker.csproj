@@ -10,6 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.AzureAppConfiguration" Version="8.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
     <PackageReference Include="WolverineFx" Version="7.4.3" />
     <PackageReference Include="WolverineFx.RuntimeCompilation" Version="7.4.3" />
@@ -19,9 +21,7 @@
     <ProjectReference Include="$(CapabilityProjects)" />
   </ItemGroup>
 
-  <Target Name="InjectCapabilityPackages"
-          BeforeTargets="CollectPackageReferences"
-          Condition="'$(CapabilityPackages)' != '' And '$(Configuration)' == 'Release'">
+  <Target Name="InjectCapabilityPackages" BeforeTargets="CollectPackageReferences" Condition="'$(CapabilityPackages)' != '' And '$(Configuration)' == 'Release'">
     <ItemGroup>
       <_RawCapabilityPkg Include="$(CapabilityPackages)" />
       <PackageReference Include="$([System.String]::Copy('%(_RawCapabilityPkg.Identity)').Split('=').GetValue(0))" Version="$([System.String]::Copy('%(_RawCapabilityPkg.Identity)').Split('=').GetValue(1))" />

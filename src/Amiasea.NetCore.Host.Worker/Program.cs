@@ -4,12 +4,21 @@ using Azure.Identity;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-var appConfigEndpoint = builder.Configuration["Aspire:AppConfiguration:Endpoint"];
-if (!string.IsNullOrWhiteSpace(appConfigEndpoint) && Uri.TryCreate(appConfigEndpoint, UriKind.Absolute, out var endpoint))
+var connectionString = builder.Configuration["AppConfiguration:ConnectionString"];
+var endpoint = builder.Configuration["AppConfiguration:Endpoint"];
+
+if (!string.IsNullOrWhiteSpace(connectionString))
 {
     builder.Configuration.AddAzureAppConfiguration(options =>
     {
-        options.Connect(endpoint, new DefaultAzureCredential());
+        options.Connect(connectionString);
+    });
+}
+else if (!string.IsNullOrWhiteSpace(endpoint) && Uri.TryCreate(endpoint, UriKind.Absolute, out var uri))
+{
+    builder.Configuration.AddAzureAppConfiguration(options =>
+    {
+        options.Connect(uri, new DefaultAzureCredential());
     });
 }
 

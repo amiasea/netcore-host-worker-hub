@@ -1,6 +1,8 @@
 using Wolverine;
 using Microsoft.Extensions.Configuration.AzureAppConfiguration;
+using Microsoft.Extensions.DependencyInjection;
 using Azure.Identity;
+using Quartz;
 
 var builder = Host.CreateApplicationBuilder(args);
 
@@ -25,6 +27,12 @@ else if (!string.IsNullOrWhiteSpace(endpoint) && Uri.TryCreate(endpoint, UriKind
 builder.UseWolverine(opts =>
 {
 });
+
+// Quartz scheduler hosted in this process, configured from the "Quartz"
+// configuration section (seeded into App Configuration by the AppHost).
+// Capabilities register their jobs and triggers through the same service collection.
+builder.AddQuartz();
+builder.AddQuartzHostedService();
 
 var host = builder.Build();
 host.Run();

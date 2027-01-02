@@ -38,9 +38,14 @@ builder.AddQuartzHostedService();
 
 var llmBaseUrl = builder.Configuration["LiteLLM:BaseUrl"];
 var llmApiKey = builder.Configuration["LiteLLM:ApiKey"];
+var llmProbe = new LlmLivenessProbe(
+    builder.Configuration["LlmLiveness:Model"] ?? "default",
+    builder.Configuration["LlmLiveness:Prompt"] ?? "ping");
 
 builder.Services.AddHealthChecks()
     .AddCheck("self", () => HealthCheckResult.Healthy(), ["live"]);
+
+builder.Services.AddSingleton(llmProbe);
 
 if (!string.IsNullOrWhiteSpace(llmBaseUrl))
 {
@@ -55,7 +60,7 @@ if (!string.IsNullOrWhiteSpace(llmBaseUrl))
         var openAiClient = new OpenAIClient(
             new ApiKeyCredential(llmApiKey ?? string.Empty),
             new OpenAIClientOptions { Endpoint = httpClient.BaseAddress! });
-        return openAiClient.GetChatClient("default").AsIChatClient();
+        return openAiClient.GetChatClient(llmProbe.Model).AsIChatClient();
     });
 
     builder.Services.AddHealthChecks().AddCheck<LlmLivenessHealthCheck>("llm-liveness");

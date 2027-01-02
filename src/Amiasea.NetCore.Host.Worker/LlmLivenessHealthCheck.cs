@@ -4,8 +4,11 @@ using Microsoft.Extensions.Logging;
 
 namespace Amiasea.NetCore.Host.Worker;
 
+public sealed record LlmLivenessProbe(string Model, string Prompt);
+
 public sealed class LlmLivenessHealthCheck(
     IChatClient chatClient,
+    LlmLivenessProbe probe,
     ILogger<LlmLivenessHealthCheck> logger) : IHealthCheck
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
@@ -20,7 +23,7 @@ public sealed class LlmLivenessHealthCheck(
         try
         {
             var response = await chatClient.GetResponseAsync(
-                [new ChatMessage(ChatRole.User, "ping")],
+                [new ChatMessage(ChatRole.User, probe.Prompt)],
                 cancellationToken: cts.Token);
 
             var text = response.Messages.FirstOrDefault()?.Text;

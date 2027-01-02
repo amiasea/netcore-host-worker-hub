@@ -14,7 +14,7 @@ RUN apt-get update \
 COPY src/Amiasea.NetCore.Host.Worker/ ./src/Amiasea.NetCore.Host.Worker/
 COPY Entrypoint.ps1 ./
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD pgrep -f "Amiasea.NetCore.Host.Worker" > /dev/null || exit 1
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+    CMD curl -fsS --max-time 10 http://localhost:8081/health > /dev/null || exit 1
 
 ENTRYPOINT ["pwsh", "./Entrypoint.ps1"]
